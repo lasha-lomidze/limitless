@@ -1,6 +1,7 @@
 
 import os
 from dotenv import load_dotenv
+from fastapi.templating import Jinja2Templates
 
 load_dotenv()
 
@@ -11,6 +12,8 @@ DATABASE_URL = os.getenv(
     f"sqlite:///{os.path.join(BASE_DIR, 'instance', 'limitles.db')}"
 )
 SECRET_KEY = os.getenv("SECRET_KEY")
+
+templates = Jinja2Templates(directory=os.path.join(BASE_DIR, "templates"))
 
 
 GAMES_DATA = [

@@ -1,0 +1,3 @@
+
+add signup via: email, username and password + repeat password
+add login via: username/email, password?

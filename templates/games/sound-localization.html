@@ -1,12 +1,12 @@
 {% extends "game-base.html" %}
 
 {% block game_content %}
-<div class="container text-center mt-3">
-    <h2>Sound Localization Game</h2>
-    <p>Move your cursor to find the hidden sound!</p>
+<div class="container mx-auto text-center mt-4 px-4">
+    <h2 class="text-3xl font-bold">Sound Localization Game</h2>
+    <p class="mt-2 text-neutral-300">Move your cursor to find the hidden sound!</p>
 
-    <div id="ready-set-go" class="fs-3 my-3"></div>
-    <div id="round-info" class="position-absolute top-0 end-0 m-2 p-2 rounded shadow">
+    <div id="ready-set-go" class="text-2xl my-4"></div>
+    <div id="round-info" class="absolute top-0 right-0 m-4 p-3 rounded shadow-lg bg-black/50 border border-yellow-400/20">
         Round: 0 / 5<br>
         Score: 0
     </div>

@@ -25,13 +25,13 @@ const won = () => {
 window.addEventListener('load', async () => {
 
     clickMe.textContent = 'Wait for Green...';
-    clickMe.classList.add('bg-danger');
+    clickMe.classList.add('bg-red-600');
 
     const randomMs = random(1000, 7000);
     await sleep(randomMs);
 
-    clickMe.classList.remove('bg-danger');
-    clickMe.classList.add('bg-success');
+    clickMe.classList.remove('bg-red-600');
+    clickMe.classList.add('bg-green-600');
     clickMe.textContent = 'CLICK!!!';
 
     startTime = performance.now();

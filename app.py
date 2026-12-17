@@ -1,21 +1,30 @@
-from flask import Flask, render_template
-from routes.auth_routes import auth_bp  
-from routes.game_routes import game_bp
-from routes.main_routes import main_bp
-import models
+from contextlib import asynccontextmanager
 import os
 
-if not os.path.exists('instance'):
-    os.makedirs('instance')
+from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
+import uvicorn
 
-app = Flask(__name__)
+import models
+from models.routes import api_router, auth_router, game_router, main_router
 
-app.register_blueprint(main_bp)
-app.register_blueprint(auth_bp)
-app.register_blueprint(game_bp) 
 
-with app.app_context():
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    os.makedirs("instance", exist_ok=True)
     models.Base.metadata.create_all(bind=models.engine)
+    yield
+
+
+app = FastAPI(title="Limitless", lifespan=lifespan)
+
+app.mount("/static", StaticFiles(directory="static"), name="static")
+
+app.include_router(main_router)
+app.include_router(auth_router)
+app.include_router(game_router)
+app.include_router(api_router)
+
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    uvicorn.run("app:app", host="127.0.0.1", port=8000, reload=True)

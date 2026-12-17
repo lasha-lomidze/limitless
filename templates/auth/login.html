@@ -1,5 +1,31 @@
 {% extends 'base.html' %}
 
 {% block content %}
-<h1>login</h1>
+<div class="flex flex-col items-center justify-center min-h-[70vh] px-4">
+    <div class="w-full max-w-md bg-neutral-900 border border-yellow-400/20 rounded-xl p-8 shadow-xl">
+        <h2 class="text-3xl font-bold text-center text-white mb-6">Log In</h2>
+        <form method="POST" action="{{ url_for('login') }}" class="flex flex-col gap-4">
+            <div class="flex flex-col gap-1">
+                <label for="username" class="text-sm text-neutral-300">Username</label>
+                <input type="text" id="username" name="username" required
+                    class="px-4 py-2 rounded bg-neutral-800 border border-neutral-700 text-white focus:outline-none focus:border-yellow-400">
+            </div>
+
+            <div class="flex flex-col gap-1">
+                <label for="password" class="text-sm text-neutral-300">Password</label>
+                <input type="password" id="password" name="password" required
+                    class="px-4 py-2 rounded bg-neutral-800 border border-neutral-700 text-white focus:outline-none focus:border-yellow-400">
+            </div>
+
+            <button type="submit"
+                class="mt-2 bg-yellow-400 text-black font-semibold py-2 rounded hover:bg-yellow-300 transition-colors cursor-pointer">
+                Login
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', path='/js/login.js') }}"></script>
 {% endblock %}

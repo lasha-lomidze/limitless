@@ -1,14 +1,21 @@
-from flask import Blueprint, render_template
-from config import GAMES_DATA
+from fastapi import APIRouter, HTTPException, Request
+from fastapi.responses import HTMLResponse
 
-game_bp = Blueprint("games", __name__, url_prefix='/games')
+from config import GAMES_DATA, templates
 
-@game_bp.route('/<game_id>')
-def game_page(game_id): 
+game_router = APIRouter(prefix="/games")
+
+
+@game_router.get("/{game_id}", response_class=HTMLResponse, name="game_page")
+async def game_page(request: Request, game_id: str):
     game = next((g for g in GAMES_DATA if g["id"] == game_id), None)
     if not game:
-        return "Game not found", 404
-    return render_template(f'games/{game_id}.html', game=game)
+        raise HTTPException(status_code=404, detail="Game not found")
+    return templates.TemplateResponse(
+        request=request,
+        name=f"games/{game_id}.html",
+        context={"game": game},
+    )
 
 
 

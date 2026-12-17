@@ -11,14 +11,6 @@ body {
     background: linear-gradient(to bottom, rgb(0, 0, 0), transparent);
 }
 
-.navbar-brand {
-    color: rgb(231, 231, 231);
-}
-
-.navbar-brand:hover {
-    color: hsl(54deg, 97%, 53%);
-}
-
 a {
     color: rgb(255, 255, 255);
     text-decoration: none;

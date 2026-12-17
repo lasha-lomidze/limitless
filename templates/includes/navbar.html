@@ -1,14 +1,13 @@
-<nav class="navbar navbar-expand-lg flex-row justify-content-between px-5 py-4 sticky-top">
-    <div>
-        <a class="navbar-brand relative" href="{{ url_for('main.index') }}">
-            <div style="width: 100px; height: 100%; display: inline-block;">{% include 'includes/logo.html' %}</div>
+<nav class="navbar flex flex-row items-center justify-between px-6 sm:px-12 py-6 sticky top-0 z-50">
+    <div class="flex items-center gap-6">
+        <a class="relative inline-block hover:opacity-90 transition-opacity" href="{{ url_for('index') }}">
+            <div class="w-24 h-full inline-block">{% include 'includes/logo.html' %}</div>
         </a>
-        <a class="navbar-brand" href="{{ url_for('main.leaderboard') }}">Leaderboard</a>
-        <a class="navbar-brand" href="{{ url_for('main.dashboard') }}">Dashboard</a>
+        <a class="text-lg text-neutral-200 hover:text-yellow-400 transition-colors" href="{{ url_for('leaderboard') }}">Leaderboard</a>
+        <a class="text-lg text-neutral-200 hover:text-yellow-400 transition-colors" href="{{ url_for('dashboard') }}">Dashboard</a>
     </div>
-    <div class="">
-        <a class="navbar-brand bg-warning text-black-50 rounded p-2 px-4" href="{{ url_for('auth.signup') }}">Sign
-            Up</a>
-        <a class="navbar-brand" href="{{ url_for('auth.login') }}">Log In</a>
+    <div class="flex items-center gap-5">
+        <a class="bg-yellow-400 text-black/75 hover:bg-yellow-300 font-semibold rounded px-5 py-2 transition-colors" href="{{ url_for('signup') }}">Sign Up</a>
+        <a class="text-lg text-neutral-200 hover:text-yellow-400 transition-colors" href="{{ url_for('login') }}">Log In</a>
     </div>
 </nav>
